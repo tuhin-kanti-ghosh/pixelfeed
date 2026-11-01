@@ -1,0 +1,11 @@
+{{define "comment"}}
+<div class="comment">
+  <a class="avatar-link" href="/users/{{.Author.Username}}">
+    <img class="avatar avatar-small" src="{{avatarURL .Author.AvatarPath}}" alt="" loading="lazy">
+  </a>
+  <div class="comment-body">
+    <p><a href="/users/{{.Author.Username}}"><strong>@{{.Author.Username}}</strong></a> {{.Body}}</p>
+    <p class="comment-meta">{{timeAgo .CreatedAt}}</p>
+  </div>
+</div>
+{{end}}

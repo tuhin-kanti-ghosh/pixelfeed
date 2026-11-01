@@ -1,0 +1,43 @@
+{{define "content"}}
+<div class="post-form-shell">
+  <section class="form-card" aria-labelledby="new-post-title">
+    <h1 id="new-post-title">New post</h1>
+    <p>Share one photo. Keep the frame, skip the noise.</p>
+
+    {{with index .Errors "form"}}
+      <p class="form-error" role="alert">{{.}}</p>
+    {{end}}
+
+    <form method="post" action="/posts/new" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+      <div class="field">
+        <label for="image">Photo</label>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png" required>
+        <p class="form-help">JPEG or PNG, up to 8 MiB. We handle orientation and sizing.</p>
+        {{with index .Errors "image"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="caption">Caption</label>
+        <textarea id="caption" name="caption" maxlength="2200" placeholder="Say something about this frame">{{index .Values "caption"}}</textarea>
+        <p class="form-help">Optional, up to 2,200 characters.</p>
+        {{with index .Errors "caption"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="alt_text">Alt text</label>
+        <input id="alt_text" name="alt_text" type="text" maxlength="500" value="{{index .Values "alt_text"}}"
+               placeholder="Describe the photo for people who cannot see it">
+        <p class="form-help">Optional, up to 500 characters.</p>
+        {{with index .Errors "alt_text"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="form-actions">
+        <button class="button" type="submit">Share photo</button>
+        <a class="button button-secondary" href="/">Cancel</a>
+      </div>
+    </form>
+  </section>
+</div>
+{{end}}

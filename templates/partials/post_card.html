@@ -22,7 +22,7 @@
       <a class="post-action" href="/posts/{{.ID}}">Comments {{.CommentCount}}</a>
     </div>
     {{if .Caption}}
-      <p class="post-caption"><strong>{{.Author.Username}}</strong> {{.Caption}}</p>
+      <p class="post-caption"><a href="/posts/{{.ID}}"><strong>{{.Author.Username}}</strong> {{.Caption}}</a></p>
     {{end}}
     <p class="post-time"><a href="/posts/{{.ID}}">{{timeAgo .CreatedAt}}</a></p>
   </div>

@@ -1,0 +1,53 @@
+{{define "content"}}
+<article class="post-detail">
+  <h1 class="sr-only">Post by {{.Post.Author.DisplayName}}</h1>
+
+  <header class="post-head">
+    <a class="avatar-link" href="/users/{{.Post.Author.Username}}">
+      <img class="avatar" src="{{avatarURL .Post.Author.AvatarPath}}" alt="">
+    </a>
+    <a class="post-author" href="/users/{{.Post.Author.Username}}">
+      <strong>{{.Post.Author.DisplayName}}</strong>
+      <span>@{{.Post.Author.Username}}</span>
+    </a>
+  </header>
+
+  <img class="post-image" src="{{mediaURL .Post.ImagePath}}"
+       alt="{{if .Post.AltText}}{{.Post.AltText}}{{else}}Photo by @{{.Post.Author.Username}}{{end}}">
+
+  <div class="post-detail-body">
+    <div class="post-actions">
+      <span class="post-action" aria-label="{{.Post.LikeCount}} likes">♡ {{.Post.LikeCount}}</span>
+      <span class="post-action">{{.Post.CommentCount}} {{plural .Post.CommentCount "comment" "comments"}}</span>
+    </div>
+
+    {{if .Post.Caption}}
+      <p class="post-caption"><strong>{{.Post.Author.Username}}</strong> {{.Post.Caption}}</p>
+    {{end}}
+    {{if .Post.AltText}}
+      <p class="post-alt"><strong>Alt text:</strong> {{.Post.AltText}}</p>
+    {{end}}
+    <p class="post-time">{{timeAgo .Post.CreatedAt}}</p>
+
+    {{if .User}}
+      {{if eq .User.ID .Post.UserID}}
+        <form class="post-delete-form" method="post" action="/posts/{{.Post.ID}}/delete">
+          <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+          <button class="button button-small button-danger" type="submit">Delete post</button>
+        </form>
+      {{end}}
+    {{end}}
+  </div>
+
+  <section class="comments" aria-labelledby="comments-title">
+    <h2 id="comments-title">Comments</h2>
+    {{if .Comments}}
+      {{range .Comments}}
+        {{template "comment" .}}
+      {{end}}
+    {{else}}
+      <p class="muted">No comments yet.</p>
+    {{end}}
+  </section>
+</article>
+{{end}}

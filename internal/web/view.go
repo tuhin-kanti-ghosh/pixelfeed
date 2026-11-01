@@ -44,3 +44,15 @@ type searchView struct {
 	Query string
 	Users []store.User
 }
+
+type newPostView struct {
+	BaseView
+	Errors map[string]string
+	Values map[string]string
+}
+
+type postView struct {
+	BaseView
+	Post     store.Post
+	Comments []store.Comment
+}
