@@ -1,0 +1,6 @@
+/bin/
+/data/
+.env
+*.test
+.DS_Store
+.superpowers/
