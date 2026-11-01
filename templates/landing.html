@@ -1,0 +1,43 @@
+{{define "content"}}
+<section class="hero">
+  <div class="hero-copy">
+    {{if .User}}
+      <h1>Good to see you, {{.User.DisplayName}}.</h1>
+      <p class="lede">Your feed is ready. See what the people you follow have been framing.</p>
+      <div class="hero-actions">
+        <a class="button" href="/feed">Open your feed</a>
+        <a class="button button-secondary" href="/explore">Explore photos</a>
+      </div>
+    {{else}}
+      <h1>Keep the good frames close.</h1>
+      <p class="lede">PixelFeed is a small photo feed for friends. Post a picture, follow the people you like, and skip the algorithm.</p>
+      <div class="hero-actions">
+        <a class="button" href="/signup">Create an account</a>
+        <a class="button button-secondary" href="/login">Log in</a>
+      </div>
+    {{end}}
+  </div>
+
+  <div class="contact-sheet" aria-hidden="true">
+    <div class="tile tile-a"><span></span></div>
+    <div class="tile tile-b"><span></span></div>
+    <div class="tile tile-c"><span></span></div>
+    <div class="tile tile-d"><span></span></div>
+  </div>
+</section>
+
+<section class="principles" aria-label="How PixelFeed works">
+  <article>
+    <h2>Post a frame</h2>
+    <p>Upload a JPEG or PNG. PixelFeed handles the sizing, orientation, and thumbnail so your photo looks right.</p>
+  </article>
+  <article>
+    <h2>Follow your people</h2>
+    <p>Your feed only shows your own posts and the people you follow. Explore is there when you want to wander.</p>
+  </article>
+  <article>
+    <h2>No algorithm</h2>
+    <p>Newest first. No recommendations, no autoplay, no noise. Just the photos someone chose to share.</p>
+  </article>
+</section>
+{{end}}

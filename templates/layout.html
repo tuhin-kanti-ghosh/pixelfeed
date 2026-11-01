@@ -1,0 +1,69 @@
+{{define "layout"}}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>{{if eq .Title "PixelFeed"}}PixelFeed{{else}}{{.Title}} · PixelFeed{{end}}</title>
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/htmx.min.js" defer></script>
+</head>
+<body hx-headers='{"X-CSRF-Token":"{{.CSRF}}"}' data-page="{{.CurrentPath}}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>PixelFeed</span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a class="nav-link" href="/explore">Explore</a>
+        <a class="nav-link" href="/search">Search</a>
+        {{if .User}}
+          <a class="nav-link" href="/feed">Feed</a>
+        {{end}}
+      </nav>
+
+      <div class="header-account">
+        {{if .User}}
+          <a class="avatar-link" href="/users/{{.User.Username}}" title="{{.User.DisplayName}}">
+            <img class="avatar avatar-small" src="{{avatarURL .User.AvatarPath}}" alt="">
+          </a>
+          <a class="nav-link account-link" href="/settings/profile">Settings</a>
+          <form method="post" action="/logout" class="inline-form">
+            <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+            <button class="link-button" type="submit">Log out</button>
+          </form>
+        {{else}}
+          <a class="nav-link account-link" href="/login">Log in</a>
+          <a class="button button-small" href="/signup">Create account</a>
+        {{end}}
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="main">
+    {{template "content" .}}
+  </main>
+
+  <nav class="bottom-nav" aria-label="Mobile">
+    <a href="/explore">Explore</a>
+    <a href="/search">Search</a>
+    {{if .User}}
+      <a href="/posts/new">Post</a>
+      <a href="/feed">Feed</a>
+      <a href="/users/{{.User.Username}}">Profile</a>
+    {{else}}
+      <a href="/login">Log in</a>
+      <a href="/signup">Join</a>
+    {{end}}
+  </nav>
+
+  <footer class="site-footer">
+    <p>PixelFeed is a small photo feed for the people you follow.</p>
+  </footer>
+</body>
+</html>
+{{end}}
