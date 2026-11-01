@@ -1,14 +1,10 @@
 package store
 
-import (
-	"context"
-
-	"github.com/jackc/pgx/v5"
-)
+import "context"
 
 const userColumns = `id, username::text, email::text, password_hash, display_name, bio, COALESCE(avatar_path, ''), created_at`
 
-func scanUser(row pgx.Row) (User, error) {
+func scanUser(row rowScanner) (User, error) {
 	var u User
 	err := row.Scan(
 		&u.ID, &u.Username, &u.Email, &u.PasswordHash,
