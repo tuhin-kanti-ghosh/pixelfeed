@@ -1,0 +1,26 @@
+{{define "content"}}
+<div class="feed">
+  <div class="feed-header">
+    <h1>Your feed</h1>
+    <a class="button button-small button-secondary" href="/posts/new">Post a photo</a>
+  </div>
+
+  {{if .Posts}}
+    {{range .Posts}}
+      {{template "post_card" .}}
+    {{end}}
+  {{else}}
+    <div class="empty-state">
+      <h2>Your feed is empty</h2>
+      <p>Follow a few people and their newest photos will show up here.</p>
+      <a class="button" href="/explore">Find people to follow</a>
+    </div>
+  {{end}}
+
+  {{if .NextCursor}}
+    <p class="pagination">
+      <a class="button button-secondary" href="{{.CurrentPath}}?cursor={{.NextCursor}}">Older photos</a>
+    </p>
+  {{end}}
+</div>
+{{end}}

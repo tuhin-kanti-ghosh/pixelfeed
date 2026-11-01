@@ -121,6 +121,12 @@ func (s *Store) Explore(ctx context.Context, viewerID int64, cursor Cursor, limi
 	return scanPosts(rows)
 }
 
+func (s *Store) CountUserPosts(ctx context.Context, userID int64) (int, error) {
+	var count int
+	err := s.pool.QueryRow(ctx, `SELECT count(*)::int FROM posts WHERE user_id = $1`, userID).Scan(&count)
+	return count, err
+}
+
 func (s *Store) UserPosts(ctx context.Context, username string, viewerID int64, cursor Cursor, limit int) ([]Post, error) {
 	query := postSelect + ` WHERE u.username = $2`
 	args := []any{viewerID, username}

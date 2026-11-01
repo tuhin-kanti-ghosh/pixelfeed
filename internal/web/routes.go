@@ -15,8 +15,11 @@ import (
 
 func (s *Server) routes() http.Handler {
 	mux := http.NewServeMux()
-	mux.HandleFunc("GET /{$}", s.handleLanding)
+	mux.HandleFunc("GET /{$}", s.handleHome)
 	mux.HandleFunc("GET /healthz", s.handleHealthz)
+	mux.HandleFunc("GET /explore", s.handleExplore)
+	mux.HandleFunc("GET /search", s.handleSearch)
+	mux.HandleFunc("GET /users/{username}", s.handleProfile)
 	mux.HandleFunc("GET /signup", s.handleSignupGet)
 	mux.HandleFunc("POST /signup", s.handleSignupPost)
 	mux.HandleFunc("GET /login", s.handleLoginGet)

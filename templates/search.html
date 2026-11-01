@@ -1,0 +1,37 @@
+{{define "content"}}
+<div class="search-shell">
+  <div class="page-heading">
+    <h1>Search</h1>
+  </div>
+
+  <form class="search-form" method="get" action="/search">
+    <label class="sr-only" for="search-q">Search people</label>
+    <input id="search-q" name="q" type="search" value="{{.Query}}"
+           placeholder="Name or username" autocomplete="off" spellcheck="false">
+    <button class="button" type="submit">Search</button>
+  </form>
+
+  {{if .Users}}
+    <ul class="result-list">
+      {{range .Users}}
+        <li>
+          <a class="result-link" href="/users/{{.Username}}">
+            <img class="avatar" src="{{avatarURL .AvatarPath}}" alt="" loading="lazy">
+            <div>
+              <strong>{{.DisplayName}}</strong>
+              <span>@{{.Username}}</span>
+            </div>
+          </a>
+        </li>
+      {{end}}
+    </ul>
+  {{else if .Query}}
+    <div class="empty-state">
+      <h2>No people found</h2>
+      <p>Nothing matched &ldquo;{{.Query}}&rdquo;. Try a name or username.</p>
+    </div>
+  {{else}}
+    <p class="muted">Find people by their name or username.</p>
+  {{end}}
+</div>
+{{end}}

@@ -21,3 +21,26 @@ func (s *Server) baseView(r *http.Request, title string) BaseView {
 		CurrentPath: r.URL.Path,
 	}
 }
+
+type feedView struct {
+	BaseView
+	Posts      []store.Post
+	NextCursor string
+}
+
+type profileView struct {
+	BaseView
+	Profile     store.User
+	Posts       []store.Post
+	Followers   int
+	Following   int
+	PostCount   int
+	IsFollowing bool
+	NextCursor  string
+}
+
+type searchView struct {
+	BaseView
+	Query string
+	Users []store.User
+}

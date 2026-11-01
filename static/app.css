@@ -733,6 +733,12 @@ button.button {
   border: 1px solid var(--line);
 }
 
+.pagination {
+  display: flex;
+  justify-content: center;
+  margin: 1.25rem 0 2rem;
+}
+
 .photo-tile {
   position: relative;
   display: block;

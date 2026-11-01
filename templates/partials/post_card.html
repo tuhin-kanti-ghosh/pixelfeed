@@ -1,0 +1,30 @@
+{{define "post_card"}}
+<article class="post-card">
+  <header class="post-head">
+    <a class="avatar-link" href="/users/{{.Author.Username}}">
+      <img class="avatar" src="{{avatarURL .Author.AvatarPath}}" alt="" loading="lazy">
+    </a>
+    <a class="post-author" href="/users/{{.Author.Username}}">
+      <strong>{{.Author.DisplayName}}</strong>
+      <span>@{{.Author.Username}}</span>
+    </a>
+  </header>
+
+  <a class="post-image-link" href="/posts/{{.ID}}">
+    <img class="post-image" src="{{mediaURL .ImagePath}}"
+         alt="{{if .AltText}}{{.AltText}}{{else}}Photo by @{{.Author.Username}}{{end}}"
+         loading="lazy">
+  </a>
+
+  <div class="post-body">
+    <div class="post-actions">
+      <span class="post-action" aria-label="{{.LikeCount}} likes">♡ {{.LikeCount}}</span>
+      <a class="post-action" href="/posts/{{.ID}}">Comments {{.CommentCount}}</a>
+    </div>
+    {{if .Caption}}
+      <p class="post-caption"><strong>{{.Author.Username}}</strong> {{.Caption}}</p>
+    {{end}}
+    <p class="post-time"><a href="/posts/{{.ID}}">{{timeAgo .CreatedAt}}</a></p>
+  </div>
+</article>
+{{end}}
