@@ -447,6 +447,14 @@ button.button {
   font-size: 0.82rem;
 }
 
+.auth-switch {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
 .input-with-preview {
   display: flex;
   align-items: center;

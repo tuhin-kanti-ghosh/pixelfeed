@@ -6,7 +6,9 @@ import (
 	"log/slog"
 	"net/http"
 	"sync"
+	"time"
 
+	"pixelfeed/internal/auth"
 	"pixelfeed/internal/config"
 	"pixelfeed/internal/media"
 	"pixelfeed/internal/store"
@@ -17,6 +19,10 @@ type Server struct {
 	store  *store.Store
 	media  *media.Processor
 	logger *slog.Logger
+
+	loginLimiter  *auth.Limiter
+	signupLimiter *auth.Limiter
+	actionLimiter *auth.Limiter
 
 	tplMu sync.RWMutex
 	tpl   map[string]*template.Template
@@ -33,11 +39,14 @@ func New(cfg config.Config, st *store.Store, mp *media.Processor, logger *slog.L
 		logger = slog.Default()
 	}
 	return &Server{
-		cfg:    cfg,
-		store:  st,
-		media:  mp,
-		logger: logger,
-		tpl:    make(map[string]*template.Template),
+		cfg:           cfg,
+		store:         st,
+		media:         mp,
+		logger:        logger,
+		loginLimiter:  auth.NewLimiter(10, time.Minute, nil),
+		signupLimiter: auth.NewLimiter(10, time.Minute, nil),
+		actionLimiter: auth.NewLimiter(30, time.Minute, nil),
+		tpl:           make(map[string]*template.Template),
 	}, nil
 }
 

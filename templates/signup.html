@@ -1,0 +1,52 @@
+{{define "content"}}
+<div class="auth-shell">
+  <section class="form-card" aria-labelledby="signup-title">
+    <h1 id="signup-title">Create an account</h1>
+    <p>A small photo feed for the people you follow.</p>
+
+    {{with index .Errors "form"}}
+      <p class="form-error" role="alert">{{.}}</p>
+    {{end}}
+
+    <form method="post" action="/signup" novalidate>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" value="{{index .Values "username"}}"
+               autocomplete="username" autocapitalize="none" spellcheck="false"
+               minlength="3" maxlength="30" pattern="[A-Za-z0-9_.]{3,30}" required>
+        <p class="form-help">3-30 letters, numbers, dots or underscores.</p>
+        {{with index .Errors "username"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" value="{{index .Values "email"}}"
+               autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+        {{with index .Errors "email"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="display_name">Display name</label>
+        <input id="display_name" name="display_name" type="text" value="{{index .Values "display_name"}}"
+               autocomplete="name" maxlength="50" required>
+        {{with index .Errors "display_name"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="form-help">At least 8 characters.</p>
+        {{with index .Errors "password"}}<p class="field-error">{{.}}</p>{{end}}
+      </div>
+
+      <div class="form-actions">
+        <button class="button" type="submit">Create account</button>
+      </div>
+    </form>
+
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a>.</p>
+  </section>
+</div>
+{{end}}
