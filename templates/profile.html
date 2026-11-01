@@ -16,9 +16,7 @@
       {{if eq .User.ID .Profile.ID}}
         <a class="button button-small button-secondary" href="/settings/profile">Edit profile</a>
       {{else}}
-        <button class="button button-small" type="button" disabled>
-          {{if .IsFollowing}}Following{{else}}Follow{{end}}
-        </button>
+        {{template "follow_button" .FollowButton}}
       {{end}}
     {{end}}
   </div>

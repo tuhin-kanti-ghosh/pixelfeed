@@ -1,0 +1,11 @@
+{{define "follow_button"}}
+<form class="inline-form follow-form" method="post" action="/users/{{.Username}}/follow"
+      hx-post="/users/{{.Username}}/follow" hx-target="this" hx-swap="outerHTML">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <button class="button button-small{{if .Following}} button-secondary{{end}}" type="submit"
+          aria-pressed="{{if .Following}}true{{else}}false{{end}}"
+          aria-label="{{if .Following}}Unfollow {{.Username}}{{else}}Follow {{.Username}}{{end}}">
+    {{if .Following}}Following{{else}}Follow{{end}}
+  </button>
+</form>
+{{end}}

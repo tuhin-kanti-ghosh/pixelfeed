@@ -46,6 +46,15 @@ func (s *Server) handleProfile(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var isFollowing bool
+	view := profileView{
+		BaseView:   s.baseView(r, profile.DisplayName+" (@"+profile.Username+")"),
+		Profile:    profile,
+		Posts:      posts,
+		Followers:  followers,
+		Following:  following,
+		PostCount:  postCount,
+		NextCursor: next,
+	}
 	if viewer := currentUser(r); viewer != nil && viewer.ID != profile.ID {
 		isFollowing, err = s.store.IsFollowing(r.Context(), viewer.ID, profile.ID)
 		if err != nil {
@@ -53,18 +62,15 @@ func (s *Server) handleProfile(w http.ResponseWriter, r *http.Request) {
 			s.renderError(w, r, http.StatusInternalServerError, "Something went wrong")
 			return
 		}
+		view.IsFollowing = isFollowing
+		view.FollowButton = followButton{
+			Username:  profile.Username,
+			Following: isFollowing,
+			CSRF:      csrfToken(r),
+		}
 	}
 
-	s.render(w, "profile.html", profileView{
-		BaseView:    s.baseView(r, profile.DisplayName+" (@"+profile.Username+")"),
-		Profile:     profile,
-		Posts:       posts,
-		Followers:   followers,
-		Following:   following,
-		PostCount:   postCount,
-		IsFollowing: isFollowing,
-		NextCursor:  next,
-	})
+	s.render(w, "profile.html", view)
 }
 
 func currentViewerID(r *http.Request) int64 {

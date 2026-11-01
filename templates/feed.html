@@ -7,7 +7,7 @@
 
   {{if .Posts}}
     {{range .Posts}}
-      {{template "post_card" .}}
+      {{template "post_card" (postCard . $.CSRF)}}
     {{end}}
   {{else}}
     <div class="empty-state">

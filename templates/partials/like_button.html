@@ -1,0 +1,13 @@
+{{define "like_button"}}
+<form class="inline-form like-form" method="post" action="/posts/{{.PostID}}/like"
+      hx-post="/posts/{{.PostID}}/like" hx-target="this" hx-swap="outerHTML">
+  <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+  <button class="post-action{{if .Liked}} liked{{end}}" type="submit"
+          aria-pressed="{{if .Liked}}true{{else}}false{{end}}"
+          aria-label="{{if .Liked}}Unlike this photo{{else}}Like this photo{{end}}">
+    <span aria-hidden="true">{{if .Liked}}♥{{else}}♡{{end}}</span>
+    <span>{{if .Liked}}Liked{{else}}Like{{end}}</span>
+    <span class="like-count">{{.Count}}</span>
+  </button>
+</form>
+{{end}}

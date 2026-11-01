@@ -17,7 +17,7 @@
 
   <div class="post-detail-body">
     <div class="post-actions">
-      <span class="post-action" aria-label="{{.Post.LikeCount}} likes">♡ {{.Post.LikeCount}}</span>
+      {{template "like_button" .LikeButton}}
       <span class="post-action">{{.Post.CommentCount}} {{plural .Post.CommentCount "comment" "comments"}}</span>
     </div>
 
@@ -39,15 +39,6 @@
     {{end}}
   </div>
 
-  <section class="comments" aria-labelledby="comments-title">
-    <h2 id="comments-title">Comments</h2>
-    {{if .Comments}}
-      {{range .Comments}}
-        {{template "comment" .}}
-      {{end}}
-    {{else}}
-      <p class="muted">No comments yet.</p>
-    {{end}}
-  </section>
+  {{template "comments" .CommentSection}}
 </article>
 {{end}}

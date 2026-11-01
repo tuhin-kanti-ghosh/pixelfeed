@@ -28,15 +28,21 @@ type feedView struct {
 	NextCursor string
 }
 
+type postCard struct {
+	store.Post
+	CSRF string
+}
+
 type profileView struct {
 	BaseView
-	Profile     store.User
-	Posts       []store.Post
-	Followers   int
-	Following   int
-	PostCount   int
-	IsFollowing bool
-	NextCursor  string
+	Profile      store.User
+	Posts        []store.Post
+	Followers    int
+	Following    int
+	PostCount    int
+	IsFollowing  bool
+	NextCursor   string
+	FollowButton followButton
 }
 
 type searchView struct {
@@ -53,6 +59,29 @@ type newPostView struct {
 
 type postView struct {
 	BaseView
-	Post     store.Post
+	Post           store.Post
+	Comments       []store.Comment
+	CommentSection commentsView
+	LikeButton     likeButton
+}
+
+type likeButton struct {
+	PostID int64
+	Liked  bool
+	Count  int
+	CSRF   string
+}
+
+type followButton struct {
+	Username  string
+	Following bool
+	CSRF      string
+}
+
+type commentsView struct {
+	BaseView
+	PostID   int64
 	Comments []store.Comment
+	Errors   map[string]string
+	Values   map[string]string
 }

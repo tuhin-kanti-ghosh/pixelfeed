@@ -79,7 +79,10 @@ func (s *Server) handlePostDetail(w http.ResponseWriter, r *http.Request) {
 		s.renderError(w, r, http.StatusNotFound, "Page not found")
 		return
 	}
+	s.renderPostDetail(w, r, id, nil, nil)
+}
 
+func (s *Server) renderPostDetail(w http.ResponseWriter, r *http.Request, id int64, commentErrors, commentValues map[string]string) {
 	post, err := s.store.PostByID(r.Context(), id, currentViewerID(r))
 	if errors.Is(err, store.ErrNotFound) {
 		s.renderError(w, r, http.StatusNotFound, "Page not found")
@@ -98,10 +101,24 @@ func (s *Server) handlePostDetail(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
+	base := s.baseView(r, post.Author.DisplayName+" on PixelFeed")
 	s.render(w, "post.html", postView{
-		BaseView: s.baseView(r, post.Author.DisplayName+" on PixelFeed"),
+		BaseView: base,
 		Post:     post,
 		Comments: comments,
+		CommentSection: commentsView{
+			BaseView: base,
+			PostID:   id,
+			Comments: comments,
+			Errors:   commentErrors,
+			Values:   commentValues,
+		},
+		LikeButton: likeButton{
+			PostID: id,
+			Liked:  post.LikedByMe,
+			Count:  post.LikeCount,
+			CSRF:   csrfToken(r),
+		},
 	})
 }
 

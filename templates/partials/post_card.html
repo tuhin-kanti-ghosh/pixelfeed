@@ -18,7 +18,7 @@
 
   <div class="post-body">
     <div class="post-actions">
-      <span class="post-action" aria-label="{{.LikeCount}} likes">♡ {{.LikeCount}}</span>
+      {{template "like_button" (likeButton .ID .LikedByMe .LikeCount .CSRF)}}
       <a class="post-action" href="/posts/{{.ID}}">Comments {{.CommentCount}}</a>
     </div>
     {{if .Caption}}

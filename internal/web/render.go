@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"pixelfeed/internal/store"
 	"pixelfeed/templates"
 )
 
@@ -17,6 +18,18 @@ func templateFuncs() template.FuncMap {
 		"mediaURL":  mediaURL,
 		"avatarURL": avatarURL,
 		"timeAgo":   timeAgo,
+		"plural": func(n int, one, many string) string {
+			if n == 1 {
+				return one
+			}
+			return many
+		},
+		"likeButton": func(postID int64, liked bool, count int, csrf string) likeButton {
+			return likeButton{PostID: postID, Liked: liked, Count: count, CSRF: csrf}
+		},
+		"postCard": func(post store.Post, csrf string) postCard {
+			return postCard{Post: post, CSRF: csrf}
+		},
 	}
 }
 
