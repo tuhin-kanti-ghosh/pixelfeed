@@ -1,0 +1,59 @@
+{{define "content"}}
+<div class="settings-grid">
+  <div class="page-heading">
+    <h1>Settings</h1>
+    <p>Keep your corner of PixelFeed current.</p>
+  </div>
+
+  <section class="settings-section" aria-labelledby="profile-settings-title">
+    <h2 id="profile-settings-title">Profile</h2>
+    <p>Your name and bio show on your profile and under your photos.</p>
+
+    <form method="post" action="/settings/profile" novalidate>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+      <div class="field">
+        <label for="display_name">Display name</label>
+        <input id="display_name" name="display_name" type="text"
+               value="{{index .Values "display_name"}}" maxlength="50"
+               autocomplete="name" required>
+        {{with index .Errors "display_name"}}<p class="field-error" role="alert">{{.}}</p>{{end}}
+      </div>
+
+      <div class="field">
+        <label for="bio">Bio</label>
+        <textarea id="bio" name="bio" maxlength="160" placeholder="A short note about you">{{index .Values "bio"}}</textarea>
+        <p class="form-help">Up to 160 characters.</p>
+        {{with index .Errors "bio"}}<p class="field-error" role="alert">{{.}}</p>{{end}}
+      </div>
+
+      <div class="form-actions">
+        <button class="button" type="submit">Save profile</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="settings-section" aria-labelledby="avatar-settings-title">
+    <h2 id="avatar-settings-title">Avatar</h2>
+    <p>JPEG or PNG, up to 8 MiB. We crop it square for your profile.</p>
+
+    <form method="post" action="/settings/avatar" enctype="multipart/form-data" novalidate>
+      <input type="hidden" name="csrf_token" value="{{.CSRF}}">
+
+      <div class="input-with-preview">
+        <img class="avatar-preview" src="{{avatarURL .User.AvatarPath}}" alt="Current avatar">
+        <div class="field">
+          <label for="avatar">New avatar</label>
+          <input id="avatar" name="avatar" type="file" accept="image/jpeg,image/png" required>
+          <p class="form-help">A square crop works best.</p>
+          {{with index .Errors "avatar"}}<p class="field-error" role="alert">{{.}}</p>{{end}}
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="button" type="submit">Upload avatar</button>
+      </div>
+    </form>
+  </section>
+</div>
+{{end}}

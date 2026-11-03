@@ -85,3 +85,9 @@ type commentsView struct {
 	Errors   map[string]string
 	Values   map[string]string
 }
+
+type settingsView struct {
+	BaseView
+	Errors map[string]string
+	Values map[string]string
+}
