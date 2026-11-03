@@ -1,10 +1,13 @@
+DOCKER ?= docker
+COMPOSE ?= $(DOCKER) compose
+
 .PHONY: db test-db migrate run test test-integration lint build docker smoke
 
 db:
-	docker compose -f compose.dev.yaml up -d db
+	$(COMPOSE) -f compose.dev.yaml up -d db
 
 test-db:
-	@docker compose -f compose.dev.yaml exec -T db createdb -U pixelfeed pixelfeed_test || true
+	@$(COMPOSE) -f compose.dev.yaml exec -T db createdb -U pixelfeed pixelfeed_test || true
 
 migrate:
 	set -a && . ./.env && set +a && go run ./cmd/pixelfeed migrate up
@@ -25,7 +28,7 @@ build:
 	go build -o bin/pixelfeed ./cmd/pixelfeed
 
 docker:
-	docker build -t pixelfeed:local .
+	$(DOCKER) build -t pixelfeed:local .
 
 smoke:
-	scripts/smoke.sh $${BASE_URL:-http://localhost:8080}
+	bash scripts/smoke.sh $${BASE_URL:-http://localhost:8080}
