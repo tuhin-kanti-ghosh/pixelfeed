@@ -1,0 +1,69 @@
+groups:
+  - name: pixelfeed
+    interval: 15s
+    rules:
+      - alert: InstanceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "InstanceDown: a scrape target is down"
+          description: "{{ $labels.job }} target {{ $labels.instance }} has been down for more than 1 minute."
+
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "PostgresDown: database exporter cannot reach Postgres"
+          description: "Postgres on {{ $labels.instance }} is unreachable."
+
+      - alert: DiskAlmostFull
+        expr: |
+          node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.2
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "DiskAlmostFull: root filesystem above 80%"
+          description: "Less than 20% of the root filesystem is free on {{ $labels.instance }}."
+
+      - alert: HighDiskUsage
+        expr: |
+          node_filesystem_avail_bytes{mountpoint="/"} / node_filesystem_size_bytes{mountpoint="/"} < 0.1
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "HighDiskUsage: root filesystem above 90%"
+          description: "Less than 10% of the root filesystem is free on {{ $labels.instance }}."
+
+      - alert: CertificateExpiring
+        expr: probe_ssl_earliest_cert_expiry < 14 * 86400
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CertificateExpiring: TLS certificate expires soon"
+          description: "The certificate for {{ $labels.instance }} expires in less than 14 days."
+
+      - alert: High5xxRate
+        expr: |
+          sum by (status) (rate(pixelfeed_http_requests_total[10m])) / sum (rate(pixelfeed_http_requests_total[10m])) > 0.05
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High5xxRate: more than 5% of requests are 5xx"
+          description: "The app is returning 5xx responses at a high rate."
+
+      - alert: BackupTooOld
+        expr: time() - pixelfeed_backup_last_success_timestamp > 36 * 3600
+        for: 15m
+        labels:
+          severity: warning
+        annotations:
+          summary: "BackupTooOld: no successful backup in 36 hours"
+          description: "The last backup is older than 36 hours."

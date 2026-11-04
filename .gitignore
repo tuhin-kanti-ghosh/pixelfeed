@@ -4,3 +4,5 @@
 *.test
 .DS_Store
 .superpowers/
+deploy/monitoring/alertmanager.generated.yml
+deploy/monitoring/blackbox-targets.generated.yml

@@ -27,6 +27,8 @@ services:
     logging: *logging
     networks:
       - edge
+    expose:
+      - "8081"
 
   app:
     build: .
