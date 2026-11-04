@@ -471,8 +471,7 @@ touch .env
 CURRENT="$(cat .current-image 2>/dev/null || echo '')"
 if [ "$CURRENT" = "$NEW_TAG" ]; then echo "already on $NEW_TAG"; exit 0; fi
 if [ -n "$CURRENT" ]; then echo "$CURRENT" > .previous-image; fi
-echo "$NEW_TAG" > .current-image
-export APP_IMAGE="ghcr.io/${GHCR_OWNER}/pixelfeed:${NEW_TAG}"
+export APP_IMAGE="${APP_IMAGE_REPO:?APP_IMAGE_REPO is required}:${NEW_TAG}"
 docker compose pull app
 docker compose run --rm app migrate up
 docker compose up -d --no-build app nginx
@@ -484,8 +483,10 @@ done
 if [ "$ok" != 1 ]; then
   echo "health check failed; rolling back" >&2
   if [ -n "$CURRENT" ]; then
-    export APP_IMAGE="ghcr.io/${GHCR_OWNER}/pixelfeed:${CURRENT}"
+    export APP_IMAGE="${APP_IMAGE_REPO}:${CURRENT}"
     docker compose up -d --no-build app nginx
+  else
+    docker compose stop app nginx
   fi
   exit 1
 fi
@@ -493,7 +494,7 @@ docker image prune -af --filter "until=168h" >/dev/null || true
 echo "deployed $NEW_TAG"
 ```
 
-The script must fail before changing anything when `POSTGRES_URL_PASSWORD` is missing or when `docker compose config -q` fails; add both checks at the top. `DOMAIN` and `GHCR_OWNER` come from `.env`.
+`.env` on the VM must export `APP_IMAGE_REPO=ghcr.io/<owner>/<repo>` (lowercase, no tag). The script must fail before changing anything when `APP_IMAGE_REPO`, `POSTGRES_URL_PASSWORD`, `DOMAIN`, or `APP_IMAGE` are missing, or when `docker compose config -q` fails; add all of those checks at the top.
 
 - [ ] **Step 2: Write `deploy/scripts/rollback.sh`**
 
