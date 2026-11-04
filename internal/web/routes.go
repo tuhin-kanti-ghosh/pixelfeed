@@ -17,6 +17,7 @@ func (s *Server) routes() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", s.handleHome)
 	mux.HandleFunc("GET /healthz", s.handleHealthz)
+	mux.HandleFunc("GET /metrics", s.handleMetrics)
 	mux.HandleFunc("GET /explore", s.handleExplore)
 	mux.HandleFunc("GET /search", s.handleSearch)
 	mux.HandleFunc("GET /users/{username}", s.handleProfile)

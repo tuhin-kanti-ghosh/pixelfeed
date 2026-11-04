@@ -23,6 +23,7 @@ type Server struct {
 	loginLimiter  *auth.Limiter
 	signupLimiter *auth.Limiter
 	actionLimiter *auth.Limiter
+	metrics       *requestMetrics
 
 	tplMu sync.RWMutex
 	tpl   map[string]*template.Template
@@ -46,12 +47,15 @@ func New(cfg config.Config, st *store.Store, mp *media.Processor, logger *slog.L
 		loginLimiter:  auth.NewLimiter(10, time.Minute, nil),
 		signupLimiter: auth.NewLimiter(10, time.Minute, nil),
 		actionLimiter: auth.NewLimiter(30, time.Minute, nil),
+		metrics:       newRequestMetrics(),
 		tpl:           make(map[string]*template.Template),
 	}, nil
 }
 
 func (s *Server) Handler() http.Handler {
-	return s.middleware(s.routes())
+	// metricsMiddleware sits directly around the mux so it can read r.Pattern
+	// after the mux matches; the session/CSRF middlewares clone the request.
+	return s.middleware(s.metricsMiddleware(s.routes()))
 }
 
 func (s *Server) middleware(next http.Handler) http.Handler {
