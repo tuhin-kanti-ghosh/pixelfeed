@@ -24,6 +24,20 @@ services:
       - ./media:/media:ro
       - ./certbot/www:/var/www/certbot:ro
       - /etc/letsencrypt:/etc/letsencrypt:ro
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+      - CHOWN
+      - SETUID
+      - SETGID
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /run
+      - /etc/nginx/conf.d
     logging: *logging
     networks:
       - edge
@@ -53,11 +67,13 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    read_only: true
     deploy:
       resources:
         limits:
           cpus: "1.5"
           memory: 1g
+          pids: 200
     logging: *logging
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://localhost:8080/healthz"]
@@ -88,6 +104,7 @@ services:
         limits:
           cpus: "1.5"
           memory: 2g
+          pids: 200
     logging: *logging
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U pixelfeed -d pixelfeed"]

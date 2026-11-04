@@ -1,0 +1,10 @@
+[DEFAULT]
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled = true
+maxretry = 5
+bantime = 1h
+findtime = 10m
+port = ssh
+logpath = /var/log/auth.log
