@@ -1,8 +1,9 @@
 {{define "content"}}
 <div class="post-form-shell">
   <section class="form-card" aria-labelledby="new-post-title">
-    <h1 id="new-post-title">New post</h1>
-    <p>Share one photo. Keep the frame, skip the noise.</p>
+    <p class="eyebrow">New frame</p>
+    <h1 id="new-post-title">Share a photo</h1>
+    <p>One photo, kept the way you framed it. PixelFeed handles the sizing.</p>
 
     {{with index .Errors "form"}}
       <p class="form-error" role="alert">{{.}}</p>

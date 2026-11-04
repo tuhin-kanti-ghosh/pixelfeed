@@ -1,13 +1,17 @@
 {{define "content"}}
 <div class="search-shell">
-  <div class="page-heading">
-    <h1>Search</h1>
-  </div>
+  <header class="page-heading">
+    <div>
+      <p class="eyebrow">Find your people</p>
+      <h1>Search</h1>
+    </div>
+  </header>
 
-  <form class="search-form" method="get" action="/search">
+  <form class="search-form" method="get" action="/search" role="search">
     <label class="sr-only" for="search-q">Search people</label>
+    {{template "icon_search"}}
     <input id="search-q" name="q" type="search" value="{{.Query}}"
-           placeholder="Name or username" autocomplete="off" spellcheck="false">
+           placeholder="Name or @username" autocomplete="off" spellcheck="false">
     <button class="button" type="submit">Search</button>
   </form>
 
@@ -21,17 +25,23 @@
               <strong>{{.DisplayName}}</strong>
               <span>@{{.Username}}</span>
             </div>
+            {{template "icon_arrow_right"}}
           </a>
         </li>
       {{end}}
     </ul>
   {{else if .Query}}
     <div class="empty-state">
+      <span class="empty-icon">{{template "icon_search"}}</span>
       <h2>No people found</h2>
       <p>Nothing matched &ldquo;{{.Query}}&rdquo;. Try a name or username.</p>
     </div>
   {{else}}
-    <p class="muted">Find people by their name or username.</p>
+    <div class="empty-state search-hint">
+      <span class="empty-icon">{{template "icon_user"}}</span>
+      <h2>Who are you looking for?</h2>
+      <p>Find people by their name or username, then follow their frames.</p>
+    </div>
   {{end}}
 </div>
 {{end}}

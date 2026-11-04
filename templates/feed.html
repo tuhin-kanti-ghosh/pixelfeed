@@ -1,9 +1,11 @@
 {{define "content"}}
 <div class="feed">
-  <div class="feed-header">
-    <h1>Your feed</h1>
-    <a class="button button-small button-secondary" href="/posts/new">Post a photo</a>
-  </div>
+  <header class="feed-header">
+    <div>
+      <p class="eyebrow">Your people</p>
+      <h1>Your feed</h1>
+    </div>
+  </header>
 
   {{if .Posts}}
     {{range .Posts}}
@@ -11,7 +13,8 @@
     {{end}}
   {{else}}
     <div class="empty-state">
-      <h2>Your feed is empty</h2>
+      <span class="empty-icon">{{template "icon_camera"}}</span>
+      <h2>Nothing framed yet</h2>
       <p>Follow a few people and their newest photos will show up here.</p>
       <a class="button" href="/explore">Find people to follow</a>
     </div>

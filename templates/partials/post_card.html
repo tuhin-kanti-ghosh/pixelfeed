@@ -1,30 +1,38 @@
 {{define "post_card"}}
 <article class="post-card">
-  <header class="post-head">
-    <a class="avatar-link" href="/users/{{.Author.Username}}">
-      <img class="avatar" src="{{avatarURL .Author.AvatarPath}}" alt="" loading="lazy">
-    </a>
-    <a class="post-author" href="/users/{{.Author.Username}}">
-      <strong>{{.Author.DisplayName}}</strong>
-      <span>@{{.Author.Username}}</span>
-    </a>
-  </header>
-
-  <a class="post-image-link" href="/posts/{{.ID}}">
+  <a class="post-image-link" href="/posts/{{.ID}}" aria-label="View post by @{{.Author.Username}}">
     <img class="post-image" src="{{mediaURL .ImagePath}}"
          alt="{{if .AltText}}{{.AltText}}{{else}}Photo by @{{.Author.Username}}{{end}}"
          loading="lazy">
   </a>
+  <span class="post-scrim" aria-hidden="true"></span>
 
-  <div class="post-body">
-    <div class="post-actions">
-      {{template "like_button" (likeButton .ID .LikedByMe .LikeCount .CSRF)}}
-      <a class="post-action" href="/posts/{{.ID}}">Comments {{.CommentCount}}</a>
+  <div class="post-rail">
+    {{template "like_button" (likeButton .ID .LikedByMe .LikeCount .CSRF)}}
+    <a class="post-action rail-action" href="/posts/{{.ID}}#comments"
+       aria-label="{{.CommentCount}} {{plural .CommentCount "comment" "comments"}}">
+      {{template "icon_comment"}}
+      <span class="action-count">{{.CommentCount}}</span>
+    </a>
+  </div>
+
+  <div class="post-overlay">
+    <header class="post-head">
+      <a class="avatar-link" href="/users/{{.Author.Username}}">
+        <img class="avatar" src="{{avatarURL .Author.AvatarPath}}" alt="" loading="lazy">
+      </a>
+      <a class="post-author" href="/users/{{.Author.Username}}">
+        <strong>{{.Author.DisplayName}}</strong>
+        <span>@{{.Author.Username}}</span>
+      </a>
+    </header>
+
+    <div class="post-body">
+      {{if .Caption}}
+        <p class="post-caption"><a href="/posts/{{.ID}}"><strong>{{.Author.Username}}</strong> {{.Caption}}</a></p>
+      {{end}}
+      <p class="post-time"><a href="/posts/{{.ID}}">{{timeAgo .CreatedAt}}</a></p>
     </div>
-    {{if .Caption}}
-      <p class="post-caption"><a href="/posts/{{.ID}}"><strong>{{.Author.Username}}</strong> {{.Caption}}</a></p>
-    {{end}}
-    <p class="post-time"><a href="/posts/{{.ID}}">{{timeAgo .CreatedAt}}</a></p>
   </div>
 </article>
 {{end}}

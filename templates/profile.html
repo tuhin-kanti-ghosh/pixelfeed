@@ -1,48 +1,71 @@
 {{define "content"}}
-<header class="profile-header">
-  <img class="profile-avatar" src="{{avatarURL .Profile.AvatarPath}}" alt="" loading="lazy">
-  <div class="profile-copy">
-    <h1>{{.Profile.DisplayName}}</h1>
-    <p class="muted">@{{.Profile.Username}}</p>
-    {{if .Profile.Bio}}<p class="profile-bio">{{.Profile.Bio}}</p>{{end}}
+<div class="profile-shell">
+  <header class="profile-card">
+    <div class="profile-cover">
+      {{if .Posts}}
+        {{with index .Posts 0}}<img src="{{mediaURL .ImagePath}}" alt="" loading="lazy">{{end}}
+      {{end}}
+      <a class="back-link" href="/">
+        {{template "icon_chevron_left"}}
+        <span>Back</span>
+      </a>
+    </div>
+
+    <div class="profile-avatar-wrap">
+      <img class="profile-avatar" src="{{avatarURL .Profile.AvatarPath}}" alt="" loading="lazy">
+    </div>
+
+    <div class="profile-copy">
+      <h1>{{.Profile.DisplayName}}</h1>
+      <p class="profile-handle">@{{.Profile.Username}}</p>
+      {{if .Profile.Bio}}<p class="profile-bio">{{.Profile.Bio}}</p>{{end}}
+    </div>
+
     <ul class="profile-stats">
       <li><strong>{{.PostCount}}</strong> {{plural .PostCount "post" "posts"}}</li>
       <li><strong>{{.Followers}}</strong> {{plural .Followers "follower" "followers"}}</li>
       <li><strong>{{.Following}}</strong> following</li>
     </ul>
-  </div>
-  <div class="profile-actions">
-    {{if .User}}
-      {{if eq .User.ID .Profile.ID}}
-        <a class="button button-small button-secondary" href="/settings/profile">Edit profile</a>
-      {{else}}
-        {{template "follow_button" .FollowButton}}
+
+    <div class="profile-actions">
+      {{if .User}}
+        {{if eq .User.ID .Profile.ID}}
+          <a class="button button-secondary" href="/settings/profile">Edit profile</a>
+        {{else}}
+          {{template "follow_button" .FollowButton}}
+        {{end}}
       {{end}}
-    {{end}}
-  </div>
-</header>
+    </div>
+  </header>
 
-{{if .Posts}}
-  <div class="photo-grid profile-grid">
-    {{range .Posts}}
-      <a class="photo-tile" href="/posts/{{.ID}}">
-        <img src="{{mediaURL .ThumbPath}}"
-             alt="{{if .AltText}}{{.AltText}}{{else if .Caption}}{{.Caption}}{{else}}Photo by @{{.Author.Username}}{{end}}"
-             loading="lazy">
-        <span class="photo-tile-meta">{{.LikeCount}} likes · {{.CommentCount}} comments</span>
-      </a>
-    {{end}}
-  </div>
-{{else}}
-  <div class="empty-state">
-    <h2>No posts yet</h2>
-    <p>{{if and .User (eq .User.ID .Profile.ID)}}Your photos will show up here.{{else}}This account has not posted a photo yet.{{end}}</p>
-  </div>
-{{end}}
+  {{if .Posts}}
+    <div class="photo-grid profile-grid">
+      {{range .Posts}}
+        <a class="photo-tile" href="/posts/{{.ID}}">
+          <img src="{{mediaURL .ThumbPath}}"
+               alt="{{if .AltText}}{{.AltText}}{{else if .Caption}}{{.Caption}}{{else}}Photo by @{{.Author.Username}}{{end}}"
+               loading="lazy">
+          <span class="photo-tile-meta" title="{{.LikeCount}} likes, {{.CommentCount}} comments">
+            {{template "icon_heart"}} {{.LikeCount}}<span class="sr-only"> likes</span>
+          </span>
+        </a>
+      {{end}}
+    </div>
+  {{else}}
+    <div class="empty-state">
+      <span class="empty-icon">{{template "icon_camera"}}</span>
+      <h2>No posts yet</h2>
+      <p>{{if and .User (eq .User.ID .Profile.ID)}}Your photos will show up here.{{else}}This account has not posted a photo yet.{{end}}</p>
+      {{if and .User (eq .User.ID .Profile.ID)}}
+        <a class="button" href="/posts/new">Share your first photo</a>
+      {{end}}
+    </div>
+  {{end}}
 
-{{if .NextCursor}}
-  <p class="pagination">
-    <a class="button button-secondary" href="{{.CurrentPath}}?cursor={{.NextCursor}}">More photos</a>
-  </p>
-{{end}}
+  {{if .NextCursor}}
+    <p class="pagination">
+      <a class="button button-secondary" href="{{.CurrentPath}}?cursor={{.NextCursor}}">More photos</a>
+    </p>
+  {{end}}
+</div>
 {{end}}

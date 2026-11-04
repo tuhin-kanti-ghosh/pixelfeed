@@ -1,6 +1,7 @@
 {{define "content"}}
 <section class="hero">
   <div class="hero-copy">
+    <p class="eyebrow">A quieter photo feed</p>
     {{if .User}}
       <h1>Good to see you, {{.User.DisplayName}}.</h1>
       <p class="lede">Your feed is ready. See what the people you follow have been framing.</p>
@@ -28,14 +29,17 @@
 
 <section class="principles" aria-label="How PixelFeed works">
   <article>
+    <span class="principle-number">01</span>
     <h2>Post a frame</h2>
     <p>Upload a JPEG or PNG. PixelFeed handles the sizing, orientation, and thumbnail so your photo looks right.</p>
   </article>
   <article>
+    <span class="principle-number">02</span>
     <h2>Follow your people</h2>
     <p>Your feed only shows your own posts and the people you follow. Explore is there when you want to wander.</p>
   </article>
   <article>
+    <span class="principle-number">03</span>
     <h2>No algorithm</h2>
     <p>Newest first. No recommendations, no autoplay, no noise. Just the photos someone chose to share.</p>
   </article>

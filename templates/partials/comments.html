@@ -1,6 +1,9 @@
 {{define "comments"}}
 <section class="comments" id="comments" aria-labelledby="comments-title">
-  <h2 id="comments-title">Comments</h2>
+  <div class="comments-head">
+    <h2 id="comments-title">Comments</h2>
+    <span class="comments-count">{{len .Comments}}</span>
+  </div>
 
   {{if .Comments}}
     <div class="comment-list">
@@ -9,7 +12,7 @@
       {{end}}
     </div>
   {{else}}
-    <p class="muted">No comments yet.</p>
+    <p class="muted comments-empty">No comments yet. Start the conversation.</p>
   {{end}}
 
   {{if .User}}

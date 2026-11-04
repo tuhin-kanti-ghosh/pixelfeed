@@ -5,9 +5,9 @@
   <button class="post-action{{if .Liked}} liked{{end}}" type="submit"
           aria-pressed="{{if .Liked}}true{{else}}false{{end}}"
           aria-label="{{if .Liked}}Unlike this photo{{else}}Like this photo{{end}}">
-    <span aria-hidden="true">{{if .Liked}}♥{{else}}♡{{end}}</span>
-    <span>{{if .Liked}}Liked{{else}}Like{{end}}</span>
-    <span class="like-count">{{.Count}}</span>
+    {{if .Liked}}{{template "icon_heart_filled"}}{{else}}{{template "icon_heart"}}{{end}}
+    <span class="action-count">{{.Count}}</span>
+    <span class="sr-only">{{if .Liked}}Liked{{else}}Like{{end}}</span>
   </button>
 </form>
 {{end}}

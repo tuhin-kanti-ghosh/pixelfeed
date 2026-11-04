@@ -1,18 +1,31 @@
 {{define "content"}}
-<div class="feed">
-  <div class="feed-header">
-    <h1>Explore</h1>
-    {{if .User}}
-      <a class="button button-small button-secondary" href="/posts/new">Post a photo</a>
-    {{end}}
-  </div>
+<div class="explore-shell">
+  <header class="feed-header">
+    <div>
+      <p class="eyebrow">Discover</p>
+      <h1>Explore</h1>
+    </div>
+  </header>
 
   {{if .Posts}}
-    {{range .Posts}}
-      {{template "post_card" (postCard . $.CSRF)}}
-    {{end}}
+    <div class="explore-grid">
+      {{range .Posts}}
+        <a class="explore-tile" href="/posts/{{.ID}}">
+          <img src="{{mediaURL .ThumbPath}}"
+               alt="{{if .AltText}}{{.AltText}}{{else if .Caption}}{{.Caption}}{{else}}Photo by @{{.Author.Username}}{{end}}"
+               loading="lazy">
+          <span class="tile-scrim" aria-hidden="true"></span>
+          <span class="tile-likes">{{template "icon_heart"}} {{.LikeCount}}</span>
+          <span class="tile-copy">
+            <span class="tile-author">@{{.Author.Username}}</span>
+            {{if .Caption}}<span class="tile-caption">{{.Caption}}</span>{{end}}
+          </span>
+        </a>
+      {{end}}
+    </div>
   {{else}}
     <div class="empty-state">
+      <span class="empty-icon">{{template "icon_camera"}}</span>
       <h2>No photos yet</h2>
       <p>When people post photos, they will appear here.</p>
       {{if .User}}

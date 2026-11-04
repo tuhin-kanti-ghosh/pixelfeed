@@ -1,8 +1,10 @@
 {{define "content"}}
 <div class="auth-shell">
   <section class="form-card" aria-labelledby="login-title">
+    <span class="form-mark" aria-hidden="true">{{template "icon_camera"}}</span>
+    <p class="eyebrow">Welcome back</p>
     <h1 id="login-title">Log in</h1>
-    <p>Welcome back. Pick up where you left off.</p>
+    <p>Pick up where you left off.</p>
 
     {{with index .Errors "form"}}
       <p class="form-error" role="alert">{{.}}</p>
@@ -28,7 +30,7 @@
       </div>
     </form>
 
-    <p class="auth-switch">New to PixelFeed? <a href="/signup">Create an account</a>.</p>
+    <p class="auth-switch">New to PixelFeed? <a href="/signup">Create an account</a></p>
   </section>
 </div>
 {{end}}

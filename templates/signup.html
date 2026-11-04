@@ -1,8 +1,10 @@
 {{define "content"}}
 <div class="auth-shell">
   <section class="form-card" aria-labelledby="signup-title">
-    <h1 id="signup-title">Create an account</h1>
-    <p>A small photo feed for the people you follow.</p>
+    <span class="form-mark" aria-hidden="true">{{template "icon_camera"}}</span>
+    <p class="eyebrow">Join PixelFeed</p>
+    <h1 id="signup-title">Create your account</h1>
+    <p>A small photo feed for the people you follow. No algorithm, no noise.</p>
 
     {{with index .Errors "form"}}
       <p class="form-error" role="alert">{{.}}</p>
@@ -46,7 +48,7 @@
       </div>
     </form>
 
-    <p class="auth-switch">Already have an account? <a href="/login">Log in</a>.</p>
+    <p class="auth-switch">Already have an account? <a href="/login">Log in</a></p>
   </section>
 </div>
 {{end}}

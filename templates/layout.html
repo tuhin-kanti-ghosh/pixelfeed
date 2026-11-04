@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f6f0e6">
   <title>{{if eq .Title "PixelFeed"}}PixelFeed{{else}}{{.Title}} · PixelFeed{{end}}</title>
   <link rel="stylesheet" href="/static/app.css">
   <script src="/static/htmx.min.js" defer></script>
@@ -18,27 +19,36 @@
         <span>PixelFeed</span>
       </a>
 
+      {{$path := .CurrentPath}}
       <nav class="desktop-nav" aria-label="Primary">
-        <a class="nav-link" href="/explore">Explore</a>
-        <a class="nav-link" href="/search">Search</a>
+        <a class="nav-link{{if eq $path "/"}} is-active{{end}}" href="/">Home</a>
+        <a class="nav-link{{if eq $path "/explore"}} is-active{{end}}" href="/explore">Explore</a>
+        <a class="nav-link{{if eq $path "/search"}} is-active{{end}}" href="/search">Search</a>
         {{if .User}}
-          <a class="nav-link" href="/">Feed</a>
+          <a class="nav-link{{if eq $path (printf "/users/%s" .User.Username)}} is-active{{end}}" href="/users/{{.User.Username}}">Profile</a>
         {{end}}
       </nav>
 
+      <form class="header-search" method="get" action="/search" role="search">
+        <label class="sr-only" for="header-q">Search people</label>
+        {{template "icon_search"}}
+        <input id="header-q" name="q" type="search" placeholder="Search people" autocomplete="off" spellcheck="false">
+      </form>
+
       <div class="header-account">
         {{if .User}}
-          <a class="avatar-link" href="/users/{{.User.Username}}" title="{{.User.DisplayName}}">
+          <a class="button button-small header-create" href="/posts/new">New post</a>
+          <a class="avatar-link header-avatar" href="/users/{{.User.Username}}" title="{{.User.DisplayName}}">
             <img class="avatar avatar-small" src="{{avatarURL .User.AvatarPath}}" alt="">
           </a>
           <a class="nav-link account-link" href="/settings/profile">Settings</a>
-          <form method="post" action="/logout" class="inline-form">
+          <form method="post" action="/logout" class="inline-form account-link">
             <input type="hidden" name="csrf_token" value="{{.CSRF}}">
             <button class="link-button" type="submit">Log out</button>
           </form>
         {{else}}
           <a class="nav-link account-link" href="/login">Log in</a>
-          <a class="button button-small" href="/signup">Create account</a>
+          <a class="button button-small" href="/signup">Join</a>
         {{end}}
       </div>
     </div>
@@ -49,20 +59,41 @@
   </main>
 
   <nav class="bottom-nav" aria-label="Mobile">
-    <a href="/explore">Explore</a>
-    <a href="/search">Search</a>
+    <a class="bottom-nav-item{{if eq .CurrentPath "/"}} is-active{{end}}" href="/">
+      {{template "icon_home"}}
+      <span>Home</span>
+    </a>
+    <a class="bottom-nav-item{{if eq .CurrentPath "/explore"}} is-active{{end}}" href="/explore">
+      {{template "icon_compass"}}
+      <span>Explore</span>
+    </a>
     {{if .User}}
-      <a href="/posts/new">Post</a>
-      <a href="/">Feed</a>
-      <a href="/users/{{.User.Username}}">Profile</a>
+      <a class="bottom-nav-create" href="/posts/new" aria-label="Create a post">
+        {{template "icon_plus"}}
+      </a>
+      <a class="bottom-nav-item{{if eq .CurrentPath "/search"}} is-active{{end}}" href="/search">
+        {{template "icon_search"}}
+        <span>Search</span>
+      </a>
+      <a class="bottom-nav-item{{if eq .CurrentPath (printf "/users/%s" .User.Username)}} is-active{{end}}" href="/users/{{.User.Username}}">
+        {{template "icon_user"}}
+        <span>Profile</span>
+      </a>
     {{else}}
-      <a href="/login">Log in</a>
-      <a href="/signup">Join</a>
+      <a class="bottom-nav-item{{if eq .CurrentPath "/search"}} is-active{{end}}" href="/search">
+        {{template "icon_search"}}
+        <span>Search</span>
+      </a>
+      <a class="bottom-nav-item" href="/login">
+        {{template "icon_user"}}
+        <span>Log in</span>
+      </a>
     {{end}}
   </nav>
 
   <footer class="site-footer">
-    <p>PixelFeed is a small photo feed for the people you follow.</p>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <p>PixelFeed is a small photo feed for the people you follow. No algorithm, just frames.</p>
   </footer>
 </body>
 </html>
