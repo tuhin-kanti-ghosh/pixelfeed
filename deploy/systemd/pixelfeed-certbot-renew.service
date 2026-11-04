@@ -1,0 +1,13 @@
+[Unit]
+Description=Renew PixelFeed TLS certificates
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=deploy
+Group=deploy
+WorkingDirectory=/srv/pixelfeed
+ExecStart=/usr/bin/docker compose -f /srv/pixelfeed/compose.yaml run --rm certbot renew --webroot -w /var/www/certbot
+ExecStartPost=/usr/bin/docker compose -f /srv/pixelfeed/compose.yaml exec -T nginx nginx -s reload
+NoNewPrivileges=true
